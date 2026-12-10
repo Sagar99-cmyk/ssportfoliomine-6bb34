@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis Voice Assistant",
+  "description": "Bilingual English and French voice assistant console with Wikipedia research, notes, media playback, screenshot capture, and desktop Python setup.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

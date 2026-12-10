@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --jarvis-bg: #070A10;
+    --jarvis-surface: rgba(13, 18, 29, 0.62);
+    --jarvis-surface-elevated: rgba(17, 23, 37, 0.78);
+    --jarvis-surface-interactive: rgba(20, 27, 43, 0.68);
+    --jarvis-border: rgba(255, 255, 255, 0.09);
+    --jarvis-border-strong: rgba(255, 255, 255, 0.16);
+    --jarvis-border-gold: rgba(242, 184, 102, 0.36);
+    --jarvis-highlight: rgba(255, 255, 255, 0.09);
+    --jarvis-gold: #F2B866;
+    --jarvis-champagne: #F8DFB6;
+    --jarvis-silver: #CBD5E1;
+    --jarvis-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--jarvis-bg);
+    color: #F8FAFC;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Liquid Glass Surface Layers (never apply backdrop-filter directly on WebGL canvas) */
+.glass-surface {
+  background: linear-gradient(
+    165deg,
+    rgba(22, 29, 44, 0.64) 0%,
+    rgba(11, 15, 25, 0.72) 100%
+  );
+  border: 1px solid var(--jarvis-border);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.glass-surface-elevated {
+  background: linear-gradient(
+    165deg,
+    rgba(25, 33, 51, 0.78) 0%,
+    rgba(12, 17, 28, 0.86) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+    0 18px 42px -14px rgba(0, 0, 0, 0.68);
+}
+
+.glass-surface-gold {
+  background: linear-gradient(
+    155deg,
+    rgba(34, 28, 20, 0.72) 0%,
+    rgba(14, 17, 26, 0.78) 100%
+  );
+  border: 1px solid rgba(242, 184, 102, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(248, 223, 182, 0.14),
+    0 12px 32px -12px rgba(0, 0, 0, 0.58);
+}
+
+/* Detached overlay blur (restricted strictly to slide-overs, popovers, modals) */
+.glass-overlay-blur {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Glass Input Field */
+.glass-input {
+  background: rgba(8, 11, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition: border-color 180ms var(--jarvis-ease), box-shadow 180ms var(--jarvis-ease), background-color 180ms var(--jarvis-ease);
+}
+
+.glass-input:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(11, 15, 25, 0.92);
+  border-color: rgba(242, 184, 102, 0.55);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(242, 184, 102, 0.12);
+}
+
+/* Moving Glass Specular Light Sweep on Hover */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(248, 223, 182, 0.18) 52%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 520ms var(--jarvis-ease);
+  z-index: 1;
+}
+
+.glass-sheen:hover:not(:disabled)::after {
+  transform: translateX(135%);
+}
+
+/* Subtle Drawer Entrance */
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 220ms var(--jarvis-ease) forwards;
+}
+
+@keyframes modalRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalRiseIn 200ms var(--jarvis-ease) forwards;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 184, 102, 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .glass-sheen::after {
+    display: none;
+  }
+}

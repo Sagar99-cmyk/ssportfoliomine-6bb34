@@ -1,0 +1,295 @@
+[
+  {
+    "id": "proof-1796487761079-1ihg",
+    "timestamp": "2026-12-05T16:22:41.079Z",
+    "category": "chat",
+    "query": "Hi",
+    "summary": "Good evening. It is currently 9:53 PM. How can I be of service to you?",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as chat",
+        "timestamp": "2026-12-05T16:22:39.505Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "TokenOptimizer",
+        "reason": "Reduced 14 -> 14 tokens",
+        "timestamp": "2026-12-05T16:22:39.506Z",
+        "ok": true
+      },
+      {
+        "from": "TokenOptimizer",
+        "to": "ModelRouter",
+        "reason": "Routed to gemini-3.1-flash-lite",
+        "timestamp": "2026-12-05T16:22:41.079Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "thinkingLevel": "MINIMAL",
+      "cacheHit": false,
+      "originalTokens": 14,
+      "optimizedTokens": 14,
+      "savedTokens": 0,
+      "latencyMs": 1578
+    }
+  },
+  {
+    "id": "proof-1796487790816-a0yj",
+    "timestamp": "2026-12-05T16:23:10.816Z",
+    "category": "chat",
+    "query": "Am i audible buddy",
+    "summary": "Loud and clear. I can hear you perfectly. How can I help you today?",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as chat",
+        "timestamp": "2026-12-05T16:23:09.711Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "TokenOptimizer",
+        "reason": "Reduced 33 -> 33 tokens",
+        "timestamp": "2026-12-05T16:23:09.712Z",
+        "ok": true
+      },
+      {
+        "from": "TokenOptimizer",
+        "to": "ModelRouter",
+        "reason": "Routed to gemini-3.1-flash-lite",
+        "timestamp": "2026-12-05T16:23:10.816Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "thinkingLevel": "MINIMAL",
+      "cacheHit": false,
+      "originalTokens": 33,
+      "optimizedTokens": 33,
+      "savedTokens": 0,
+      "latencyMs": 1107
+    }
+  },
+  {
+    "id": "proof-1796488376559-nyat",
+    "timestamp": "2026-12-05T16:32:56.559Z",
+    "category": "browser_automation",
+    "query": "Open YouTube",
+    "summary": "I've prepared YouTube for you. You can open it right away.",
+    "references": [
+      {
+        "title": "YouTube",
+        "url": "https://www.youtube.com/"
+      }
+    ],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as browser_automation",
+        "timestamp": "2026-12-05T16:32:34.592Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "TokenOptimizer",
+        "reason": "Reduced 14 -> 14 tokens",
+        "timestamp": "2026-12-05T16:32:34.592Z",
+        "ok": true
+      },
+      {
+        "from": "TokenOptimizer",
+        "to": "ModelRouter",
+        "reason": "Routed to gemini-4-hydrogen",
+        "timestamp": "2026-12-05T16:32:55.146Z",
+        "ok": true
+      },
+      {
+        "from": "ModelRouter",
+        "to": "Tool:open_website",
+        "reason": "Executed tool call",
+        "timestamp": "2026-12-05T16:32:55.147Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "thinkingLevel": "LOW",
+      "cacheHit": false,
+      "originalTokens": 14,
+      "optimizedTokens": 14,
+      "savedTokens": 0,
+      "latencyMs": 21970
+    }
+  },
+  {
+    "id": "proof-1796491285576-aerm",
+    "timestamp": "2026-12-05T17:21:25.576Z",
+    "category": "schedule",
+    "query": "Remind me in 10 minutes to stretch",
+    "summary": "Scheduled \"to stretch\" for Sat, Dec 5, 05:31 PM (UTC).",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as schedule",
+        "timestamp": "2026-12-05T17:21:25.573Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "ClockScheduler",
+        "reason": "Scheduled for Sat, Dec 5, 05:31 PM",
+        "timestamp": "2026-12-05T17:21:25.576Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "local",
+      "model": "clock-scheduler",
+      "thinkingLevel": "NONE",
+      "cacheHit": false,
+      "originalTokens": 0,
+      "optimizedTokens": 0,
+      "savedTokens": 0,
+      "latencyMs": 4
+    }
+  },
+  {
+    "id": "proof-1796491297552-virj",
+    "timestamp": "2026-12-05T17:21:37.552Z",
+    "category": "chat",
+    "query": "Say hi in 3 words",
+    "summary": "Hello, how's everything?",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as chat",
+        "timestamp": "2026-12-05T17:21:25.592Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "TokenOptimizer",
+        "reason": "Reduced 0 -> 0 tokens (0 memory hits)",
+        "timestamp": "2026-12-05T17:21:25.593Z",
+        "ok": true
+      },
+      {
+        "from": "TokenOptimizer",
+        "to": "ModelRouter",
+        "reason": "Routed to gemini-3.1-flash-lite",
+        "timestamp": "2026-12-05T17:21:37.551Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "thinkingLevel": "MINIMAL",
+      "cacheHit": false,
+      "originalTokens": 0,
+      "optimizedTokens": 0,
+      "savedTokens": 0,
+      "latencyMs": 11962
+    }
+  },
+  {
+    "id": "proof-1796491334083-6pfz",
+    "timestamp": "2026-12-05T17:22:14.083Z",
+    "category": "time_date",
+    "query": "What time is it?",
+    "summary": "It is currently 05:22:14 PM on Saturday, December 5, 2026 (UTC).",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as time_date",
+        "timestamp": "2026-12-05T17:22:14.063Z",
+        "ok": true
+      },
+      {
+        "from": "InputRouter",
+        "to": "ClockScheduler",
+        "reason": "Resolved local time & date",
+        "timestamp": "2026-12-05T17:22:14.083Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "local",
+      "model": "clock-scheduler",
+      "thinkingLevel": "NONE",
+      "cacheHit": false,
+      "originalTokens": 0,
+      "optimizedTokens": 0,
+      "savedTokens": 0,
+      "latencyMs": 22
+    }
+  },
+  {
+    "id": "proof-1796491334280-zzfj",
+    "timestamp": "2026-12-05T17:22:14.280Z",
+    "category": "chat",
+    "query": "Delete account please with token [REDACTED_KEY]",
+    "summary": "This action involves sensitive operations (Sensitive action detected (account, payment, form submission, or deletion) — requires explicit user confirmation.). Please confirm before proceeding.",
+    "references": [],
+    "handoffs": [
+      {
+        "from": "UserInput",
+        "to": "PrivacyFilter",
+        "reason": "Redacted 1 sensitive token(s)",
+        "timestamp": "2026-12-05T17:22:14.278Z",
+        "ok": true
+      },
+      {
+        "from": "UserInput",
+        "to": "InputRouter",
+        "reason": "Classified as chat",
+        "timestamp": "2026-12-05T17:22:14.280Z",
+        "ok": true
+      }
+    ],
+    "permissionChecked": true,
+    "permissionNote": "Sensitive action detected (account, payment, form submission, or deletion) — requires explicit user confirmation.",
+    "recoveryUsed": false,
+    "usage": {
+      "provider": "local",
+      "model": "permission-gate",
+      "thinkingLevel": "NONE",
+      "cacheHit": false,
+      "originalTokens": 0,
+      "optimizedTokens": 0,
+      "savedTokens": 0,
+      "latencyMs": 2
+    }
+  }
+]

@@ -1,0 +1,3 @@
+/api/*      https://ssportfoliomine.onrender.com/api/:splat      200!
+/uploads/*  https://ssportfoliomine.onrender.com/uploads/:splat  200!
+/*          /index.html                                          200

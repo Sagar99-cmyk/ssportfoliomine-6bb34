@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Warm CreativeFlowX Parchment / Linen Editorial Canvas -->
+    <linearGradient id="warmLinenCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8f4ed" />
+      <stop offset="50%" stop-color="#f3ede3" />
+      <stop offset="100%" stop-color="#ede4d6" />
+    </linearGradient>
+
+    <!-- Soft Warm Sand & Terracotta Studio Mesh Glows -->
+    <radialGradient id="warmSandGlow1" cx="74%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#e4d6c3" stop-opacity="0.72" />
+      <stop offset="52%" stop-color="#efe6d8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#f8f4ed" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="warmTerracottaGlow" cx="18%" cy="28%" r="44%">
+      <stop offset="0%" stop-color="#ebd7c8" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#f4ebe0" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#f8f4ed" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="warmSandGlow2" cx="82%" cy="84%" r="48%">
+      <stop offset="0%" stop-color="#e6dac9" stop-opacity="0.62" />
+      <stop offset="55%" stop-color="#f3ece1" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f8f4ed" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Fine Tactile Parchment Paper Micro-Grain -->
+    <filter id="warmPaperGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.28  0 0 0 0 0.22  0 0 0 0 0.16  0 0 0 0.036 0" />
+    </filter>
+
+    <linearGradient id="warmRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9a5534" stop-opacity="0.045" />
+      <stop offset="50%" stop-color="#b89f82" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#7c5b46" stop-opacity="0.035" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Warm Canvas -->
+  <rect width="3840" height="2160" fill="url(#warmLinenCanvas)" />
+  <rect width="3840" height="2160" fill="url(#warmSandGlow1)" />
+  <rect width="3840" height="2160" fill="url(#warmTerracottaGlow)" />
+  <rect width="3840" height="2160" fill="url(#warmSandGlow2)" />
+
+  <!-- Subtle Organic Editorial Wave Contours -->
+  <path d="M -120,580 C 780,240 1560,960 2560,440 C 3180,120 3580,340 3980,140 L 3980,0 L -120,0 Z"
+        fill="url(#warmRibbon)" />
+  <path d="M -100,620 C 800,280 1580,1000 2580,480 C 3200,160 3600,380 3960,180"
+        fill="none" stroke="#8d7660" stroke-opacity="0.11" stroke-width="2" />
+  <path d="M -100,1680 C 760,1220 1640,1880 2600,1360 C 3240,1000 3640,1280 3960,1080"
+        fill="none" stroke="#9a5534" stroke-opacity="0.09" stroke-width="2" />
+
+  <!-- Fine Paper Grain -->
+  <rect width="3840" height="2160" filter="url(#warmPaperGrain)" />
+</svg>
