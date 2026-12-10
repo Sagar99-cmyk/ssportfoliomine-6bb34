@@ -518,18 +518,20 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
           </>
         )}
         {/* Header with Animated Robot Mascot */}
-        <div className="px-5 py-3.5 border-b border-[#D9D9D6] flex items-center justify-between bg-white/80 backdrop-blur-md shrink-0">
+        <div className={`relative z-10 px-5 py-3.5 border-b backdrop-blur-md flex items-center justify-between shrink-0 ${
+          isDark ? 'border-white/15 bg-[#141413]/85' : 'border-[#D9D9D6] bg-white/85'
+        }`}>
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
               <div className="absolute inset-0 rounded-full border border-dashed border-[#FF7417]/70 animate-[spin_12s_linear_infinite]" />
               <div className={`w-9 h-9 rounded-full bg-[#252525] text-white flex items-center justify-center shadow-sm border border-[#FF7417]/60 ${isAnySpeaking || loading ? 'animate-pulse' : ''}`}>
                 <Bot className="w-5 h-5 text-[#FF7417]" />
               </div>
-              <span className={`absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full border-2 border-white ${isAnySpeaking ? 'bg-[#FF7417] animate-ping' : isRecording ? 'bg-rose-500 animate-pulse' : 'bg-[#236B3D]'}`} />
+              <span className={`absolute bottom-0.5 right-0.5 w-2.5 h-2.5 rounded-full border-2 ${isDark ? 'border-[#141413]' : 'border-white'} ${isAnySpeaking ? 'bg-[#FF7417] animate-ping' : isRecording ? 'bg-rose-500 animate-pulse' : 'bg-[#236B3D]'}`} />
             </div>
             <div className="min-w-0">
-              <h3 className="font-bold text-sm text-[#1A1C1B] truncate">Aether AI · Sagar's Copilot</h3>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wide text-[#236B3D] uppercase">
+              <h3 className={`font-bold text-sm truncate ${isDark ? 'text-[#F7F7F5]' : 'text-[#1A1C1B]'}`}>Aether AI · Sagar's Copilot</h3>
+              <span className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wide uppercase ${isDark ? 'text-emerald-400' : 'text-[#236B3D]'}`}>
                 {botStatusLabel}
               </span>
             </div>
@@ -537,21 +539,33 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => { setContactOpen((v) => !v); setContactDone(null); }}
-              className="p-2 rounded-xl bg-white/60 backdrop-blur-md border border-[#D9D9D6] text-[#5D5F5D] hover:text-[#FF7417] hover:border-[#FF7417] transition-all cursor-pointer"
+              className={`p-2 rounded-xl backdrop-blur-md border transition-all cursor-pointer ${
+                isDark
+                  ? 'bg-white/5 border-white/15 text-stone-300 hover:text-[#FF7417] hover:border-[#FF7417]'
+                  : 'bg-white/60 border-[#D9D9D6] text-[#5D5F5D] hover:text-[#FF7417] hover:border-[#FF7417]'
+              }`}
               title="Contact — email, call or WhatsApp"
             >
               <MessageCircle className="w-4 h-4" />
             </button>
             <button
               onClick={() => setSettingsOpen(true)}
-              className="p-2 rounded-xl bg-white/60 backdrop-blur-md border border-[#D9D9D6] text-[#5D5F5D] hover:text-[#FF7417] hover:border-[#FF7417] transition-all cursor-pointer"
+              className={`p-2 rounded-xl backdrop-blur-md border transition-all cursor-pointer ${
+                isDark
+                  ? 'bg-white/5 border-white/15 text-stone-300 hover:text-[#FF7417] hover:border-[#FF7417]'
+                  : 'bg-white/60 border-[#D9D9D6] text-[#5D5F5D] hover:text-[#FF7417] hover:border-[#FF7417]'
+              }`}
               title="Settings"
             >
               <Settings className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-white/60 backdrop-blur-md border border-[#D9D9D6] text-[#5D5F5D] hover:text-[#1A1C1B] hover:border-[#1A1C1B] transition-all cursor-pointer"
+              className={`p-2 rounded-xl backdrop-blur-md border transition-all cursor-pointer ${
+                isDark
+                  ? 'bg-white/5 border-white/15 text-stone-300 hover:text-white hover:border-white/40'
+                  : 'bg-white/60 border-[#D9D9D6] text-[#5D5F5D] hover:text-[#1A1C1B] hover:border-[#1A1C1B]'
+              }`}
               title="Close"
             >
               <X className="w-5 h-5" />
@@ -649,12 +663,14 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
         {/* Suggested questions */}
         {!settingsOpen && (
           <>
-          <div className="px-4 py-2.5 bg-white/60 backdrop-blur-md border-b border-[#D9D9D6] space-y-1.5 shrink-0">
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#5D5F5D]">
-              <span className="flex items-center gap-1.5 text-[#793100] font-bold uppercase tracking-wider">
+          <div className={`relative z-10 px-4 py-2.5 backdrop-blur-md border-b space-y-1.5 shrink-0 ${
+            isDark ? 'bg-[#141413]/75 border-white/15' : 'bg-white/60 border-[#D9D9D6]'
+          }`}>
+            <div className={`flex items-center justify-between text-[11px] font-mono ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
+              <span className={`flex items-center gap-1.5 font-bold uppercase tracking-wider ${isDark ? 'text-[#FF7417]' : 'text-[#793100]'}`}>
                 <Sparkles className="w-3.5 h-3.5 text-[#FF7417]" /> Quick Start
               </span>
-              <span className="text-[10px] text-[#5D5F5D]">Tap to ask</span>
+              <span className="text-[10px]">Tap to ask</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {TOP_SUGGESTED_QUESTIONS.map(q => (
@@ -662,12 +678,16 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                   key={q.id}
                   onClick={() => handleSend(q.question)}
                   disabled={loading}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white backdrop-blur-md border border-[#D9D9D6] hover:border-[#FF7417] text-left transition-all cursor-pointer disabled:opacity-50 group shadow-xs"
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-xl backdrop-blur-md border text-left transition-all cursor-pointer disabled:opacity-50 group shadow-xs ${
+                    isDark
+                      ? 'bg-white/5 hover:bg-white/10 border-white/15 hover:border-[#FF7417]'
+                      : 'bg-white/70 hover:bg-white border-[#D9D9D6] hover:border-[#FF7417]'
+                  }`}
                 >
-                  <div className="p-1 rounded-lg bg-[#FFEDE6] shrink-0">{q.icon}</div>
+                  <div className={`p-1 rounded-lg shrink-0 ${isDark ? 'bg-[#FF7417]/15' : 'bg-[#FFEDE6]'}`}>{q.icon}</div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold text-[#1A1C1B] group-hover:text-[#793100] truncate">{q.label}</div>
-                    <div className="text-[10px] font-mono text-[#5D5F5D] truncate">{q.badge}</div>
+                    <div className={`text-xs font-semibold truncate ${isDark ? 'text-[#F7F7F5] group-hover:text-[#FF7417]' : 'text-[#1A1C1B] group-hover:text-[#793100]'}`}>{q.label}</div>
+                    <div className={`text-[10px] font-mono truncate ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>{q.badge}</div>
                   </div>
                 </button>
               ))}
@@ -675,28 +695,36 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
+          <div className="relative z-10 flex-1 overflow-y-auto overscroll-contain p-5 space-y-4">
             {messages.map(msg => {
               const isUser = msg.sender === 'user';
               return (
                 <div key={msg.id} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} space-y-1`}>
                   <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     isUser
-                      ? 'bg-[#252525] text-white shadow-sm'
-                      : 'bg-white/90 backdrop-blur-md border border-[#D9D9D6] text-[#1A1C1B] shadow-xs'
+                      ? 'bg-[#FF7417] text-white shadow-sm'
+                      : isDark
+                        ? 'bg-[#1E1F1E]/90 backdrop-blur-md border border-white/15 text-[#F7F7F5] shadow-sm'
+                        : 'bg-white/90 backdrop-blur-md border border-[#D9D9D6] text-[#1A1C1B] shadow-xs'
                   }`}>
                     <p className="whitespace-pre-wrap">{msg.text || '...'}</p>
                     {!isUser && (
                       <>
-                        <div className="mt-2 pt-2 border-t border-[#D9D9D6]/70 flex items-center justify-between gap-3 text-xs">
+                        <div className={`mt-2 pt-2 border-t flex items-center justify-between gap-3 text-xs ${isDark ? 'border-white/10' : 'border-[#D9D9D6]/70'}`}>
                           <button
                             onClick={() => speakText(msg.text, msg.id)}
                             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium transition-all cursor-pointer ${
                               msg.isAudioPlaying
-                                ? 'bg-[#FFEDE6] text-[#793100] border border-[#FF7417]'
+                                ? isDark
+                                  ? 'bg-[#FF7417]/20 text-[#FF7417] border border-[#FF7417]'
+                                  : 'bg-[#FFEDE6] text-[#793100] border border-[#FF7417]'
                                 : ttsLoading === msg.id
-                                  ? 'bg-[#FFEDE6]/70 text-[#793100] border border-[#FF7417]/60'
-                                  : 'bg-white/60 backdrop-blur-sm text-[#5D5F5D] hover:text-[#1A1C1B] border border-[#D9D9D6] hover:border-[#FF7417]'
+                                  ? isDark
+                                    ? 'bg-[#FF7417]/15 text-[#FF7417] border border-[#FF7417]/60'
+                                    : 'bg-[#FFEDE6]/70 text-[#793100] border border-[#FF7417]/60'
+                                  : isDark
+                                    ? 'bg-white/5 text-stone-300 hover:text-white border border-white/15 hover:border-[#FF7417]'
+                                    : 'bg-white/60 backdrop-blur-sm text-[#5D5F5D] hover:text-[#1A1C1B] border border-[#D9D9D6] hover:border-[#FF7417]'
                             }`}
                           >
                             {ttsLoading === msg.id ? (
@@ -707,19 +735,23 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                               <><Volume2 className="w-3 h-3 text-[#FF7417]" /><span>Listen</span></>
                             )}
                           </button>
-                          <div className="flex items-center gap-1.5 text-[10px] text-[#5D5F5D] font-mono">
-                            {msg.fromCache && <span className="text-[#236B3D] flex items-center gap-0.5"><Zap className="w-2.5 h-2.5" /> Cached</span>}
+                          <div className={`flex items-center gap-1.5 text-[10px] font-mono ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
+                            {msg.fromCache && <span className={`flex items-center gap-0.5 ${isDark ? 'text-emerald-400' : 'text-[#236B3D]'}`}><Zap className="w-2.5 h-2.5" /> Cached</span>}
                             <span>{msg.timestamp}</span>
                           </div>
                         </div>
                         {msg.suggestions && msg.suggestions.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
-                            <span className="text-[10px] font-mono text-[#5D5F5D]">You could also ask:</span>
+                            <span className={`text-[10px] font-mono ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>You could also ask:</span>
                             {msg.suggestions.map((s, i) => (
                               <button
                                 key={i}
                                 onClick={() => handleSend(s)}
-                                className="px-2.5 py-1 rounded-full border border-[#D9D9D6] bg-white/60 backdrop-blur-sm text-[#1A1C1B] text-[10px] font-medium hover:border-[#FF7417] hover:bg-[#FFEDE6]/60 hover:text-[#793100] transition-colors cursor-pointer"
+                                className={`px-2.5 py-1 rounded-full border text-[10px] font-medium transition-colors cursor-pointer ${
+                                  isDark
+                                    ? 'border-white/15 bg-white/5 text-stone-200 hover:border-[#FF7417] hover:bg-[#FF7417]/15 hover:text-[#FF7417]'
+                                    : 'border-[#D9D9D6] bg-white/60 backdrop-blur-sm text-[#1A1C1B] hover:border-[#FF7417] hover:bg-[#FFEDE6]/60 hover:text-[#793100]'
+                                }`}
                               >
                                 {s}
                               </button>
@@ -729,12 +761,14 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                       </>
                     )}
                   </div>
-                  {isUser && <span className="text-[10px] text-[#5D5F5D] font-mono px-1">{msg.timestamp}</span>}
+                  {isUser && <span className={`text-[10px] font-mono px-1 ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>{msg.timestamp}</span>}
                 </div>
               );
             })}
             {loading && (
-              <div className="flex items-center gap-2 text-[#5D5F5D] text-xs bg-white/80 backdrop-blur-md border border-[#D9D9D6] w-fit px-4 py-2.5 rounded-2xl">
+              <div className={`flex items-center gap-2 text-xs backdrop-blur-md border w-fit px-4 py-2.5 rounded-2xl ${
+                isDark ? 'bg-[#1E1F1E]/90 border-white/15 text-stone-300' : 'bg-white/80 border-[#D9D9D6] text-[#5D5F5D]'
+              }`}>
                 <Loader2 className="w-4 h-4 animate-spin text-[#FF7417]" />
                 <span>Thinking in {selectedLanguage.native}...</span>
               </div>
@@ -767,11 +801,15 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
           )}
 
           {/* Input bar */}
-          <div className="p-4 bg-white/80 backdrop-blur-md border-t border-[#D9D9D6] shrink-0">
+          <div className={`relative z-10 p-4 backdrop-blur-md border-t shrink-0 ${
+            isDark ? 'bg-[#141413]/85 border-white/15' : 'bg-white/80 border-[#D9D9D6]'
+          }`}>
             {isRecording && (
-              <div className="mb-2 px-3 py-1.5 rounded-xl bg-[#FFEDE6] border border-[#FF7417]/50 flex items-center justify-between text-xs text-[#793100]">
+              <div className={`mb-2 px-3 py-1.5 rounded-xl border flex items-center justify-between text-xs ${
+                isDark ? 'bg-[#FF7417]/15 border-[#FF7417]/50 text-[#FF7417]' : 'bg-[#FFEDE6] border-[#FF7417]/50 text-[#793100]'
+              }`}>
                 <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-[#FF7417] animate-ping" /><span>Listening in {selectedLanguage.native}... ({recordingSeconds}s)</span></div>
-                <button onClick={stopVoiceInput} className="font-bold underline cursor-pointer text-[#1A1C1B]">Done</button>
+                <button onClick={stopVoiceInput} className={`font-bold underline cursor-pointer ${isDark ? 'text-white' : 'text-[#1A1C1B]'}`}>Done</button>
               </div>
             )}
             <div className="flex items-center gap-2">
@@ -779,7 +817,11 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                 onClick={isRecording ? stopVoiceInput : startVoiceInput}
                 disabled={loading}
                 className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-center shrink-0 ${
-                  isRecording ? 'bg-[#FF7417] text-white border-[#FF7417] animate-pulse shadow-md' : 'bg-white/70 backdrop-blur-md text-[#5D5F5D] border-[#D9D9D6] hover:border-[#FF7417] hover:text-[#FF7417]'
+                  isRecording
+                    ? 'bg-[#FF7417] text-white border-[#FF7417] animate-pulse shadow-md'
+                    : isDark
+                      ? 'bg-white/5 backdrop-blur-md text-stone-300 border-white/15 hover:border-[#FF7417] hover:text-[#FF7417]'
+                      : 'bg-white/70 backdrop-blur-md text-[#5D5F5D] border-[#D9D9D6] hover:border-[#FF7417] hover:text-[#FF7417]'
                 }`}
                 title={isRecording ? 'Stop voice input' : 'Speak (free browser voice)'}
               >
@@ -789,11 +831,15 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                 type="text" value={input} onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSend()}
                 placeholder={`Ask Aether Bot in ${selectedLanguage.native}...`} disabled={loading}
-                className="flex-1 bg-white/90 border border-[#D9D9D6] rounded-2xl px-4 py-3 text-sm text-[#1A1C1B] placeholder-[#5D5F5D] focus:outline-none focus:border-[#FF7417] transition-colors"
+                className={`flex-1 border rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-[#FF7417] transition-colors ${
+                  isDark
+                    ? 'bg-white/5 border-white/15 text-[#F7F7F5] placeholder-stone-400'
+                    : 'bg-white/90 border-[#D9D9D6] text-[#1A1C1B] placeholder-[#5D5F5D]'
+                }`}
               />
               <button
                 onClick={() => handleSend()} disabled={loading || !input.trim()}
-                className="p-3 rounded-2xl bg-[#252525] text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#FF7417] transition-all shadow-sm cursor-pointer shrink-0"
+                className="p-3 rounded-2xl bg-[#FF7417] text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90 transition-all shadow-sm cursor-pointer shrink-0"
                 title="Send"
               >
                 <Send className="w-5 h-5" />
