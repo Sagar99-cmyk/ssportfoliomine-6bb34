@@ -511,7 +511,16 @@ const PortfolioContent: React.FC = () => {
         }}
       >
       {/* Clean ambient background (Dark Mode) */}
-      <ThreeDataBackground isDark={true} />
+      {/* Clean professional dark background (no 3D/video overhead) */}
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#0d0e12]">
+        <img
+          src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80"
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0d0e12]/80 via-[#0d0e12]/70 to-[#0d0e12]/90" />
+      </div>
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col min-h-screen">
