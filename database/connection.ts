@@ -1,4 +1,22 @@
 import mysql from 'mysql2/promise';
+import fs from 'fs';
+import path from 'path';
+import { DatabaseSync } from 'node:sqlite';
+
+let sqliteDb: DatabaseSync | null = null;
+
+/**
+ * Primary SQLite database (zero-latency local/Render storage with WAL mode).
+ */
+export function getSqliteDb(): DatabaseSync {
+  if (!sqliteDb) {
+    const dbPath = process.env.SQLITE_PATH || path.join(process.cwd(), 'data', 'portfolio.db');
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    sqliteDb = new DatabaseSync(dbPath);
+    sqliteDb.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;');
+  }
+  return sqliteDb;
+}
 
 export interface DatabaseConfig {
   host: string;
@@ -90,20 +108,38 @@ export async function withTransaction<T>(
 }
 
 /**
- * Health check to verify database connectivity.
+ * Health check to verify primary SQLite and optional secondary MySQL connectivity.
  */
 export async function checkDatabaseConnection(): Promise<{
   connected: boolean;
+  primary: 'sqlite';
   version?: string;
   database: string;
+  secondary?: { connected: boolean; database: string; error?: string };
   error?: string;
 }> {
+  let sqliteVer = 'SQLite';
+  try {
+    const db = getSqliteDb();
+    const row = db.prepare('SELECT sqlite_version() AS ver').get() as { ver?: string } | undefined;
+    if (row?.ver) sqliteVer = `SQLite ${row.ver}`;
+  } catch (err: any) {
+    return {
+      connected: false,
+      primary: 'sqlite',
+      database: 'data/portfolio.db',
+      error: err.message || 'SQLite initialization failed',
+    };
+  }
+
   const config = getDatabaseConfig();
   if (!config.enabled) {
     return {
-      connected: false,
-      database: config.database,
-      error: 'MySQL is disabled in environment configuration (MYSQL_ENABLED=false)',
+      connected: true,
+      primary: 'sqlite',
+      version: sqliteVer,
+      database: 'data/portfolio.db',
+      secondary: { connected: false, database: config.database, error: 'MySQL disabled' },
     };
   }
 
@@ -112,22 +148,37 @@ export async function checkDatabaseConnection(): Promise<{
     const [rows]: any = await p.query('SELECT VERSION() AS ver, DATABASE() AS db');
     return {
       connected: true,
-      version: rows?.[0]?.ver || 'MySQL 8.x',
-      database: rows?.[0]?.db || config.database,
+      primary: 'sqlite',
+      version: sqliteVer,
+      database: 'data/portfolio.db',
+      secondary: {
+        connected: true,
+        database: rows?.[0]?.db || config.database,
+      },
     };
   } catch (err: any) {
     return {
-      connected: false,
-      database: config.database,
-      error: err.message || 'Database connection refused',
+      connected: true,
+      primary: 'sqlite',
+      version: sqliteVer,
+      database: 'data/portfolio.db',
+      secondary: {
+        connected: false,
+        database: config.database,
+        error: err.message || 'MySQL connection refused',
+      },
     };
   }
 }
 
 /**
- * Gracefully close pool during server shutdown.
+ * Gracefully close pools during server shutdown.
  */
 export async function closePool(): Promise<void> {
+  if (sqliteDb) {
+    sqliteDb.close();
+    sqliteDb = null;
+  }
   if (pool) {
     await pool.end();
     pool = null;
