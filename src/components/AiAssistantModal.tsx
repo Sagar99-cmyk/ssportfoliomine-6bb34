@@ -575,16 +575,29 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
 
         {/* Settings Sheet */}
         {settingsOpen && (
-          <div className="absolute inset-0 z-10 bg-[#F7F7F5]/95 backdrop-blur-xl border-t border-[#D9D9D6] flex flex-col text-[#1A1C1B]">
-            <div className="px-5 py-3.5 border-b border-[#D9D9D6] bg-white/80 flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-[#1A1C1B]">Settings</h3>
-              <button onClick={() => setSettingsOpen(false)} className="p-2 rounded-xl bg-white/60 border border-[#D9D9D6] text-[#5D5F5D] hover:text-[#1A1C1B] transition-colors cursor-pointer">
+          <div className={`absolute inset-0 z-20 backdrop-blur-xl border-t flex flex-col ${
+            isDark
+              ? 'bg-[#141413]/95 border-white/15 text-[#F7F7F5]'
+              : 'bg-[#F7F7F5]/95 border-[#D9D9D6] text-[#1A1C1B]'
+          }`}>
+            <div className={`px-5 py-3.5 border-b flex items-center justify-between ${
+              isDark ? 'border-white/15 bg-[#141413]/90' : 'border-[#D9D9D6] bg-white/80'
+            }`}>
+              <h3 className={`font-semibold text-sm ${isDark ? 'text-[#F7F7F5]' : 'text-[#1A1C1B]'}`}>Settings</h3>
+              <button
+                onClick={() => setSettingsOpen(false)}
+                className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-white/5 border-white/15 text-stone-300 hover:text-white'
+                    : 'bg-white/60 border-[#D9D9D6] text-[#5D5F5D] hover:text-[#1A1C1B]'
+                }`}
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="px-5 py-4 space-y-4 overflow-y-auto overscroll-contain flex-1">
               <div className="space-y-2">
-                <label className="text-[11px] font-mono text-[#5D5F5D] uppercase tracking-wider flex items-center gap-2">
+                <label className={`text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   <Globe className="w-3 h-3" /> Language
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -594,8 +607,12 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                       onClick={() => setSelectedLanguage(lang)}
                       className={`px-2 py-1.5 rounded-lg text-xs font-medium shrink-0 transition-all cursor-pointer ${
                         selectedLanguage.code === lang.code
-                          ? 'bg-[#FFEDE6] text-[#793100] border border-[#FF7417] font-bold'
-                          : 'bg-white/70 text-[#5D5F5D] hover:text-[#1A1C1B] border border-[#D9D9D6] hover:border-[#FF7417]'
+                          ? isDark
+                            ? 'bg-[#FF7417]/20 text-[#FF7417] border border-[#FF7417] font-bold'
+                            : 'bg-[#FFEDE6] text-[#793100] border border-[#FF7417] font-bold'
+                          : isDark
+                            ? 'bg-white/5 text-stone-300 hover:text-white border border-white/15 hover:border-[#FF7417]'
+                            : 'bg-white/70 text-[#5D5F5D] hover:text-[#1A1C1B] border border-[#D9D9D6] hover:border-[#FF7417]'
                       }`}
                     >
                       {lang.native}
@@ -604,13 +621,19 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-mono text-[#5D5F5D] uppercase tracking-wider flex items-center gap-2">
+                <label className={`text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   <Volume2 className="w-3 h-3" /> Voice
                 </label>
                 <button
                   onClick={() => { setAutoVoice(!autoVoice); setSettingsOpen(false); }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border transition-all cursor-pointer ${
-                    autoVoice ? 'bg-[#FFEDE6] text-[#793100] border-[#FF7417]' : 'bg-white/70 text-[#5D5F5D] border-[#D9D9D6] hover:text-[#1A1C1B]'
+                    autoVoice
+                      ? isDark
+                        ? 'bg-[#FF7417]/20 text-[#FF7417] border-[#FF7417]'
+                        : 'bg-[#FFEDE6] text-[#793100] border-[#FF7417]'
+                      : isDark
+                        ? 'bg-white/5 text-stone-300 border-white/15 hover:text-white'
+                        : 'bg-white/70 text-[#5D5F5D] border-[#D9D9D6] hover:text-[#1A1C1B]'
                   }`}
                 >
                   <span className="text-sm font-medium">Auto-speak replies</span>
@@ -625,7 +648,13 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                     setSettingsOpen(false);
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border transition-all cursor-pointer ${
-                    handsFree ? 'bg-[#E2F3E8] text-[#144525] border-[#236B3D]' : 'bg-white/70 text-[#5D5F5D] border-[#D9D9D6] hover:text-[#1A1C1B]'
+                    handsFree
+                      ? isDark
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                        : 'bg-[#E2F3E8] text-[#144525] border-[#236B3D]'
+                      : isDark
+                        ? 'bg-white/5 text-stone-300 border-white/15 hover:text-white'
+                        : 'bg-white/70 text-[#5D5F5D] border-[#D9D9D6] hover:text-[#1A1C1B]'
                   }`}
                 >
                   <span className="text-sm font-medium">Hands-free voice conversation</span>
@@ -633,25 +662,29 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
                 </button>
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-mono text-[#5D5F5D] uppercase tracking-wider flex items-center gap-2">
+                <label className={`text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   <Clock className="w-3 h-3" /> Session & Cache
                 </label>
                 <button
                   onClick={() => { handleClearHistory(); setSettingsOpen(false); }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[#D9D9D6] bg-white/70 text-[#1A1C1B] text-sm transition-colors hover:border-[#BA1A1A] cursor-pointer"
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border text-sm transition-colors cursor-pointer ${
+                    isDark
+                      ? 'border-white/15 bg-white/5 text-stone-200 hover:border-rose-500/60'
+                      : 'border-[#D9D9D6] bg-white/70 text-[#1A1C1B] hover:border-[#BA1A1A]'
+                  }`}
                 >
                   <span>Clear chat history, session & cache</span>
-                  <Delete className="w-4 h-4 text-[#BA1A1A]" />
+                  <Delete className="w-4 h-4 text-rose-400" />
                 </button>
-                <div className="text-xs text-[#5D5F5D] leading-relaxed">
+                <div className={`text-xs leading-relaxed ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   Replies are cached in your browser session (fast repeat answers) and localStorage so similar questions reply instantly.
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-mono text-[#5D5F5D] uppercase tracking-wider flex items-center gap-2">
+                <label className={`text-[11px] font-mono uppercase tracking-wider flex items-center gap-2 ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   <User className="w-3 h-3" /> Privacy
                 </label>
-                <div className="text-xs text-[#5D5F5D] leading-relaxed">
+                <div className={`text-xs leading-relaxed ${isDark ? 'text-stone-400' : 'text-[#5D5F5D]'}`}>
                   I only share Sagar's verified public portfolio details.<br />
                   Admin credentials, internal system info and private data are never shared.
                 </div>
