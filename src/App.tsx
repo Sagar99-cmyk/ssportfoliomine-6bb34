@@ -419,7 +419,7 @@ const PortfolioContent: React.FC = () => {
   // grounded portfolio Q&A + speak-to-speak voice + contact).
   const assistant = (
     <>
-      {!aiOpen && (
+      {!aiOpen && !showWelcome && (
       <button
         type="button"
         onClick={() => {
