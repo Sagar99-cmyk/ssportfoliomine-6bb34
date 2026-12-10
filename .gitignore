@@ -47,3 +47,6 @@ ai-multimodal-assistant/frontend/node_modules/
 ai-multimodal-assistant/frontend/dist/
 
 .vercel
+
+# Local Netlify folder
+.netlify
