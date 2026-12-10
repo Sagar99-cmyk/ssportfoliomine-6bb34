@@ -457,7 +457,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
       });
       const payload = await response.json();
       if (!response.ok || !payload?.success) throw new Error(payload?.error || 'The portfolio assistant is temporarily unavailable.');
-      const reply = payload.data?.reply || 'No response generated.';
+      const reply = payload.data?.reply || payload.reply || 'No response generated.';
       const suggestions = Array.isArray(payload.data?.suggestions) ? payload.data.suggestions : [];
 
       clientCacheRef.current.set(cacheKey, reply);
