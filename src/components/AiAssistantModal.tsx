@@ -290,6 +290,9 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
 
         currentUtteranceRef.current = utterance;
 
+        utterance.onstart = () => {
+          setTtsLoading(null);
+        };
         utterance.onend = () => {
           setMessages(prev => prev.map(m => (m.id === messageId ? { ...m, isAudioPlaying: false } : m)));
           setTtsLoading(null);
