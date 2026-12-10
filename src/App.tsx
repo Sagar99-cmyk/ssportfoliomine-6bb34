@@ -430,7 +430,7 @@ const PortfolioContent: React.FC = () => {
         }}
         aria-label="Open Aether AI assistant"
         title="Ask Aether AI"
-        className="fixed right-5 top-1/2 -translate-y-1/2 z-[9999] w-14 h-14 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 group pointer-events-auto cursor-pointer"
+        className="fixed bottom-6 right-6 z-[9999] w-14 h-14 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-300 group pointer-events-auto cursor-pointer"
         style={{
           background: isLight
             ? 'rgba(255, 255, 255, 0.85)'
