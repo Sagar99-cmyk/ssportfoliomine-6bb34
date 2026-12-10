@@ -113,6 +113,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [handsFree, setHandsFree] = useState(false);
   const handsFreeRef = useRef(false);
+  const hasSpokenIntroRef = useRef(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -191,6 +192,21 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
     return () => {
       document.body.style.overflow = prevOverflow;
     };
+  }, [isOpen]);
+
+  // Auto-speak short & sweet intro using Sagar's voice (Inworld / TTS) when chatbot opens
+  useEffect(() => {
+    if (!isOpen) {
+      hasSpokenIntroRef.current = false;
+      return;
+    }
+    if (autoVoice && !hasSpokenIntroRef.current && messages.length === 1 && messages[0].id === INITIAL_GREETING.id) {
+      hasSpokenIntroRef.current = true;
+      const timer = setTimeout(() => {
+        speakText(INITIAL_GREETING.text, INITIAL_GREETING.id);
+      }, 250);
+      return () => clearTimeout(timer);
+    }
   }, [isOpen]);
 
   // Clean speech on close/unmount

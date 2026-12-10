@@ -422,11 +422,8 @@ const PortfolioContent: React.FC = () => {
       <button
         type="button"
         onClick={() => {
-          if (!hasSeenVoiceIntro) {
-            setVoiceIntroOpen(true);
-          } else {
-            setAiOpen(true);
-          }
+          setHasSeenVoiceIntro(true);
+          setAiOpen(true);
         }}
         aria-label="Open Aether AI assistant"
         title="Ask Aether AI"
