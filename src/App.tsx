@@ -419,6 +419,7 @@ const PortfolioContent: React.FC = () => {
   // grounded portfolio Q&A + speak-to-speak voice + contact).
   const assistant = (
     <>
+      {!aiOpen && (
       <button
         type="button"
         onClick={() => {
@@ -463,6 +464,7 @@ const PortfolioContent: React.FC = () => {
         </span>
         <span className="absolute bottom-0.5 right-0.5 w-3 h-3 rounded-full bg-[#236B3D] border-2 border-white pointer-events-none" />
       </button>
+      )}
       <VoiceIntro
         isOpen={voiceIntroOpen}
         onClose={() => setVoiceIntroOpen(false)}

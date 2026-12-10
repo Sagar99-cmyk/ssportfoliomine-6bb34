@@ -273,6 +273,14 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
   // ---------- TTS (browser voice primary, Sarvam fallback) ----------
   const speakText = (text: string, messageId: string) => {
     stopSpeaking();
+    // Strip markdown and special symbols so TTS speaks naturally
+    const cleanText = text
+      .replace(/[#*_`~>|[\]()]/g, ' ')
+      .replace(/[•·—–]/g, ', ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleanText) return;
+
     setTtsLoading(messageId);
     setMessages(prev => prev.map(m => (m.id === messageId ? { ...m, isAudioPlaying: true } : { ...m, isAudioPlaying: false })));
 
@@ -280,7 +288,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({ isOpen, onCl
     if (synth) {
       try {
         synth.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
+        const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = selectedLanguage.lang;
         utterance.rate = 1.05;
         utterance.pitch = 1.0;
